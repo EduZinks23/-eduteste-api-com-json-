@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfis do TikTok - Uhu Games</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00f2fe;
+    }
+    .card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      word-break: break-word;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Perfis do TikTok</h2>
+  <div class="galeria" id="galeria">Carregando perfis...</div>
+
+  <script>
+    const usuario = "EduZinks23";
+    const repositorio = "-eduteste-api-com-json-";
+    const pasta = "api do aplicativo Uhu Games/perfis do tiktok";
+
+    // Monta o endereço completo da API codificando os espaços das pastas
+    const caminhoCodificado = pasta.split("/").map(encodeURIComponent).join("/");
+    const apiUrl = `https://github.com{usuario}/${repositorio}/contents/${caminhoCodificado}`;
+
+    const galeria = document.getElementById("galeria");
+
+    fetch("https://github.com/EduZinks23/-eduteste-api-com-json-/tree/0f81d906e15987b01325b66c546204c20508a130/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Status ${response.status} (verifique se o repositório é Público)`);
+        }
+        return response.json();
+      })
+      .then(arquivos => {
+        galeria.innerHTML = "";
+
+        // Filtra apenas imagens JPEG, JPG e PNG
+        const imagens = arquivos.filter(item => /\.(jpeg|jpg|png)$/i.test(item.name));
+
+        if (imagens.length === 0) {
+          galeria.innerHTML = "Nenhuma imagem JPEG, JPG ou PNG encontrada na pasta.";
+          return;
+        }
+
+        imagens.forEach(img => {
+          const nomeLimpo = img.name
+            .replace(/\.(jpeg|jpg|png)$/i, "")
+            .replace(/\s*\(\d+×\d+\)/g, "");
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <img src="${img.download_url}" alt="${nomeLimpo}" loading="lazy">
+            <p>@${nomeLimpo}</p>
+          `;
+          galeria.appendChild(card);
+        });
+      })
+      .catch(erro => {
+        galeria.innerHTML = "Erro ao carregar: " + erro.message;
+        console.error(erro);
+      });
+  </script>
+
+</body>
+</html>
