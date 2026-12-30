@@ -60,7 +60,7 @@
 
     // Monta o endereço completo da API codificando os espaços das pastas
     const caminhoCodificado = pasta.split("/").map(encodeURIComponent).join("/");
-    const apiUrl = `https://github.com{usuario}/${repositorio}/contents/${caminhoCodificado}`;
+    const apiUrl = `https://api.github.com{usuario}/${repositorio}/contents/${caminhoCodificado}`;
 
     const galeria = document.getElementById("galeria");
 
