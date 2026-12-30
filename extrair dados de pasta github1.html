@@ -54,10 +54,10 @@
   <div class="galeria" id="galeria">Carregando perfis...</div>
 
   <script>
-    const apiUrl = "https://github.com/EduZinks23/-eduteste-api-com-json-/tree/0f81d906e15987b01325b66c546204c20508a130/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok";
+    const apiUrl = "api.github.com/repos/EduZinks23/-eduteste-api-com-json-/contents/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok";
     const galeria = document.getElementById("galeria");
 
-    fetch("https://github.com/EduZinks23/-eduteste-api-com-json-/tree/0f81d906e15987b01325b66c546204c20508a130/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok")
+    fetch(apiUrl)
       .then(response => response.json())
       .then(arquivos => {
         galeria.innerHTML = "";
