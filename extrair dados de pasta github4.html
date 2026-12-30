@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfis do TikTok - Uhu Games</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00f2fe;
+    }
+    .card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      word-break: break-word;
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Perfis do TikTok</h2>
+  <div class="galeria" id="galeria">Carregando perfis...</div>
+
+  <script>
+    fetch("https://github.com")
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("Status " + response.status);
+        }
+        return response.json();
+      })
+      .then(function(arquivos) {
+        var galeria = document.getElementById("galeria");
+        galeria.innerHTML = "";
+
+        var imagens = arquivos.filter(function(item) {
+          return /\.(jpeg|jpg|png)$/i.test(item.name);
+        });
+
+        if (imagens.length === 0) {
+          galeria.innerHTML = "Nenhuma imagem JPEG, JPG ou PNG encontrada na pasta.";
+          return;
+        }
+
+        imagens.forEach(function(img) {
+          var nomeLimpo = img.name
+            .replace(/\.(jpeg|jpg|png)$/i, "")
+            .replace(/\s*\(\d+×\d+\)/g, "");
+
+          var card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<img src="' + img.download_url + '" alt="' + nomeLimpo + '" loading="lazy">' +
+            '<p>@' + nomeLimpo + '</p>';
+          galeria.appendChild(card);
+        });
+      })
+      .catch(function(erro) {
+        document.getElementById("galeria").innerHTML = "Erro ao carregar: " + erro.message;
+      });
+  </script>
+
+</body>
+</html>
