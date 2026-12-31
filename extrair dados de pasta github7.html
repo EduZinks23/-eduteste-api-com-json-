@@ -72,16 +72,30 @@
         }
         return response.json();
       })
-      .then(function(listaArquivos) {
-        var resultado = listaArquivos.map(function(nomeArquivo) {
-          var nomeLimpo = nomeArquivo
-            .replace(/\.(jpeg|jpg|png)$/i, "")
+      .then(function(dados) {
+        // Garante que vai pegar o array mesmo se estiver dentro de uma propriedade (ex: dados.perfis)
+        var lista = Array.isArray(dados) ? dados : (dados.perfis || dados.itens || dados.data || Object.values(dados));
+
+        var resultado = lista.map(function(item) {
+          // Extrai o nome do arquivo independente se o item é texto ou objeto
+          var arquivoBruto = "";
+          if (typeof item === "string") {
+            arquivoBruto = item;
+          } else if (item && typeof item === "object") {
+            arquivoBruto = item.arquivo || item.file || item.imagem || item.image || item.name || item.nome || "";
+          }
+
+          var textoArquivo = String(arquivoBruto);
+          var nomeLimpo = textoArquivo
+            .replace(/\.(jpeg|jpg|png|webp|gif)$/i, "")
             .replace(/\s*\(\d+×\d+\)/g, "");
 
+          // Mantém o link se já existir no JSON ou monta a partir da pasta
+          var linkFinal = (item && item.link) ? item.link : (item && item.url ? item.url : (pastaRaw + encodeURIComponent(textoArquivo)));
+
           return {
-            nome: nomeLimpo,
-            arquivo: nomeArquivo,
-            link: pastaRaw + encodeURIComponent(nomeArquivo)
+            nome: (item && item.nome && !/\.(jpeg|jpg|png)$/i.test(item.nome)) ? item.nome : nomeLimpo,
+            link: linkFinal
           };
         });
 
@@ -99,6 +113,5 @@
       });
     }
   </script>
-
 </body>
 </html>
