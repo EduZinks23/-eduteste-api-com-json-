@@ -57,7 +57,7 @@
     // Base do link Raw (sem limite de acessos e sem token)
     var pastaRaw = atob("https://raw.githubusercontent.com/EduZinks23/-eduteste-api-com-json-/refs/heads/main/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok/dados/");
 
-    fetch(pastaRaw + "perfis.json")
+    fetch("raw.githubusercontent.com/EduZinks23/-eduteste-api-com-json-/refs/heads/main/api%20do%20aplicativo%20Uhu%20Games/perfis%20do%20tiktok/dados/perfis.json")
       .then(function(response) {
         if (!response.ok) {
           throw new Error("Crie o arquivo perfis.json na pasta (Status " + response.status + ")");
